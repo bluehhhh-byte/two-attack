@@ -14,6 +14,7 @@
   'use strict';
 
   const STORAGE_KEY_SETTINGS = 'two_attack_settings_v1';
+  const RESTART_READING = new URLSearchParams(window.location.search).get('restart') === '1';
   const editionSuffix = '';
   const STORAGE_KEY_PROGRESS = `two_attack_progress_v1${editionSuffix}`;
   const STORAGE_KEY_BOOKMARKS = `two_attack_bookmarks_v1${editionSuffix}`;
@@ -378,7 +379,20 @@
 
   function saveReadingProgress() {
     const page = state.pages[state.currentPageIndex];
-    if (!page || page.type !== 'content') return;
+    if (!page) return;
+    if (page.type === 'credits') {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || '{}');
+        if (!saved.finishedAt) {
+          saved.finishedAt = Date.now();
+          localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(saved));
+        }
+      } catch (e) {
+        try { localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify({ finishedAt: Date.now(), updatedAt: Date.now() })); } catch (e2) {}
+      }
+      return;
+    }
+    if (page.type !== 'content') return;
     try {
       localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify({
         chapterId: page.chapterId, paraIndex: page.startParaIndex || 0, chapterTitle: page.chapterTitle,
@@ -1440,7 +1454,8 @@
     el.ttsWaveDot.classList.toggle('speaking', isPlaying);
     el.orb.classList.toggle('playing', isPlaying);
     el.ttsPlayIcon.textContent = isPlaying ? '⏸' : '▶';
-    el.btnTtsSpeed.textContent = String(Math.round(state.ttsRate * 100) / 100) + '×';
+    const rateLabel = String(Math.round(state.ttsRate * 100) / 100);
+    el.btnTtsSpeed.textContent = (rateLabel.includes('.') ? rateLabel : rateLabel + '.0') + '×';
 
     let chapLabel = '';
     if (audiobook.available && audiobook.chapterId) {
@@ -1519,6 +1534,7 @@
   }
 
   function checkSavedProgressToast() {
+    if (RESTART_READING) return;
     try {
       const raw = localStorage.getItem(STORAGE_KEY_PROGRESS);
       if (!raw) return;
@@ -1697,6 +1713,11 @@
   // 10. Init
   // =========================================================================
   function init() {
+    if (RESTART_READING) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('restart');
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    }
     loadSavedSettings();
     if (window.SeasonFX && el.seasonCanvas) window.SeasonFX.init(el.seasonCanvas, document.getElementById('bookStage'));
     applyVisualSettings();
