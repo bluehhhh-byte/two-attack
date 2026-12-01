@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261129-reader-platform" />
+  <link rel="stylesheet" href="styles.css?v=20261202-audit" />
 </head>
 <body>
   <div id="ageGate" class="age-gate" hidden>
@@ -20,6 +20,7 @@
       <h2>이 소설에는 성적 묘사와 폭력,<br>자해 및 자살에 대한 언급이 있습니다.</h2>
       <p>성인 독자를 위한 작품입니다.</p>
       <button id="ageGateOk" type="button">만 19세 이상입니다</button>
+      <a class="age-gate-back" href="/books/#two-attack">서재로 돌아가기</a>
     </div>
   </div>
   <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
@@ -127,7 +128,7 @@
 
   <!-- TOC & Bookmarks drawer -->
   <div id="drawerBackdrop" class="backdrop hidden"></div>
-  <aside id="tocDrawer" class="drawer hidden" aria-label="목차 및 책갈피">
+  <aside id="tocDrawer" class="drawer hidden" role="dialog" aria-modal="true" aria-label="목차 및 책갈피" tabindex="-1">
     <div class="drawer-header">
       <div class="drawer-book-meta">
         <p class="drawer-book-sub">TWO ATTACK</p>
@@ -158,7 +159,7 @@
   </aside>
 
   <!-- Settings sheet -->
-  <section id="settingsPanel" class="settings-sheet hidden" aria-label="독서 환경 설정">
+  <section id="settingsPanel" class="settings-sheet hidden" role="dialog" aria-modal="true" aria-label="독서 환경 설정" tabindex="-1">
     <div class="sheet-grip" aria-hidden="true"></div>
     <div class="settings-header">
       <h3>독서 환경</h3>
@@ -222,8 +223,8 @@
   </section>
 
   <!-- bump ?v= on every release so cached copies (Pages serves max-age=600) are bypassed -->
-  <script src="season-fx.js?v=20261125-rewrite"></script>
-  <script src="gate.js?v=20261125-rewrite"></script>
-  <script src="edition.js?v=20261129-reader-platform"></script>
+  <script src="season-fx.js?v=20261202-audit"></script>
+  <script src="gate.js?v=20261202-audit"></script>
+  <script src="edition.js?v=20261202-audit"></script>
 </body>
 </html>

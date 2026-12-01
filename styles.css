@@ -481,6 +481,7 @@ html[data-theme="sepia"] .cover-title, html[data-theme="paper"] .cover-title, ht
 .credits-bottom { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; padding: 26px 0 6px; margin-top: auto; }
 .credits-sign { font-family: var(--font-reader); font-size: 0.78rem; letter-spacing: 0.1em; color: var(--text-muted); }
 .btn-back-cover { padding: 11px 30px; padding-left: calc(30px + 0.14em); font-size: 0.84rem; }
+.btn-to-library { display: inline-block; text-decoration: none; text-align: center; }
 
 /* ==========================================================================
    Flip layer
@@ -994,6 +995,7 @@ html[data-theme="sepia"], html[data-theme="paper"], html[data-theme="dawn"] { --
 .age-gate h2 { font-size: 19px; line-height: 1.6; margin: 0 0 8px; font-weight: 700; }
 .age-gate p { color: var(--text-secondary); margin: 0 0 24px; }
 .age-gate button { border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); padding: 12px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+.age-gate-back { display: block; width: max-content; margin: 18px auto 0; padding: 10px 14px; color: var(--text-secondary); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* 에필로그: 본문 장들과 다른 층위로 */
 .toc-item[data-chapter-id="99"] { margin-top: 14px; border-top: 1px dashed var(--accent-line); border-radius: 0 0 12px 12px; opacity: 0.82; }
