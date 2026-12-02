@@ -452,7 +452,7 @@
             ${coverStarsSvg()}
           </svg>
           <div class="cover-frame-line" aria-hidden="true"></div>
-          <span class="cover-genre">단편소설 · 19</span>
+          <span class="cover-genre">단편소설</span>
           <div class="cover-content">
             <div class="cover-head">
               <span class="cover-rule"></span>

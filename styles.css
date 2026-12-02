@@ -991,13 +991,6 @@ html[data-theme="sepia"], html[data-theme="paper"], html[data-theme="dawn"] { --
 .cover-ball-g { animation: ballFloat 4.6s ease-in-out infinite; transform-box: fill-box; }
 @keyframes ballFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .cover-ball-g { animation: none; } }
-.age-gate { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: var(--bg-outer); font-family: 'Pretendard', sans-serif; }
-.age-gate-box { max-width: 420px; text-align: center; color: var(--text-primary); }
-.age-gate-tag { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 800; font-size: 20px; margin: 0 0 18px; }
-.age-gate h2 { font-size: 19px; line-height: 1.6; margin: 0 0 8px; font-weight: 700; }
-.age-gate p { color: var(--text-secondary); margin: 0 0 24px; }
-.age-gate button { border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); padding: 12px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; }
-.age-gate-back { display: block; width: max-content; margin: 18px auto 0; padding: 10px 14px; color: var(--text-secondary); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* 에필로그: 본문 장들과 다른 층위로 */
 .toc-item[data-chapter-id="99"] { margin-top: 14px; border-top: 1px dashed var(--accent-line); border-radius: 0 0 12px 12px; opacity: 0.82; }
